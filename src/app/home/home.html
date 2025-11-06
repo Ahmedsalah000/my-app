@@ -1,0 +1,22 @@
+<p>home works!</p>
+<h1>{{ title }}</h1>
+<button (click)="count = count + 1">Increment</button>
+<p>Count: {{ count }}</p>
+<p>Double Count: {{ doubleCount() }}</p>
+<img src="{{apple}}" alt="">
+
+<!-- <ul>
+    @for(m of months;track $index){
+        <li>{{m}}</li>
+    }
+</ul> -->
+
+<h2>People by Country</h2>
+@for(countryData of peopleByCountry; track $index) {
+  <h3 [class]="getCountryColor(countryData.country)">{{ countryData.country }}</h3>
+  <ul class="list-group mb-3">
+    @for(person of countryData.people; track $index) {
+      <li class="list-group-item">{{ person.name }}</li>
+    }
+  </ul>
+}
